@@ -27,6 +27,13 @@ class PatternStore:
     def wefts(self):
         return len(self._dirs)
 
+    def clone(self):
+        """深拷贝一份只读快照：领取件按领取时刻的纹路冻结回查。"""
+        other = PatternStore(self.needles)
+        other._packed = bytearray(self._packed)
+        other._dirs = bytearray(self._dirs)
+        return other
+
     def direction(self, r):
         return self._dirs[r]
 
